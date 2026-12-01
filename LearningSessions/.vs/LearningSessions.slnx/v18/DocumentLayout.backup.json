@@ -1,0 +1,56 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\github projects\\KR_TP\\LearningSessions\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\kr_tp\\learningsessions\\learningsessions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\kr_tp\\learningsessions\\learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Session.cs",
+              "DocumentMoniker": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\Session.cs",
+              "RelativeDocumentMoniker": "LearningSessions\\Session.cs",
+              "ToolTip": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\Session.cs",
+              "RelativeToolTip": "LearningSessions\\Session.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T16:44:01.282Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\Program.cs",
+              "RelativeDocumentMoniker": "LearningSessions\\Program.cs",
+              "ToolTip": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\Program.cs*",
+              "RelativeToolTip": "LearningSessions\\Program.cs*",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAmwH8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T13:36:50.186Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
