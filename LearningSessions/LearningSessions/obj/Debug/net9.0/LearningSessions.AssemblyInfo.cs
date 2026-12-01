@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LearningSessions")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c9e149c1c30fbcab6529ac3a7f42b590c973692a")]
 [assembly: System.Reflection.AssemblyProductAttribute("LearningSessions")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LearningSessions")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

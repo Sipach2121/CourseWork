@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\LearningSessions.csproj",
+      "projectUniqueName": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\LearningSessions.csproj",
       "projectName": "LearningSessions",
-      "projectPath": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\LearningSessions.csproj",
+      "projectPath": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\LearningSessions.csproj",
       "packagesPath": "C:\\Users\\andre\\.nuget\\packages\\",
-      "outputPath": "D:\\github projects\\KR_TP\\LearningSessions\\LearningSessions\\obj\\",
+      "outputPath": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\andre\\AppData\\Roaming\\NuGet\\NuGet.Config",
