@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
 using LearningSessions;
 
 namespace LearningSessions
@@ -18,11 +20,8 @@ namespace LearningSessions
 
             while(true)
             {
-                Console.Write("\nВведите команду:\n");
-                string inputLine = Console.ReadLine();
+                string inputLine = NotNull("\nВведите команду:");
                 if (inputLine == null) return;
-                inputLine = inputLine.Trim();
-                if (string.IsNullOrEmpty(inputLine)) continue;
                 string[] parts = inputLine.Split(' ', 3, StringSplitOptions.RemoveEmptyEntries);
                 string command = parts[0];
 
@@ -49,7 +48,7 @@ namespace LearningSessions
                             AddCommand(value, teacher, "преподаватель");
                             break;
                         case "session":
-                            AddSession(value, session, "занятие");
+                            AddSession(value);
                             break;
                         default:
                             Console.WriteLine("Неизвестный элемент для добавления");
@@ -70,13 +69,13 @@ namespace LearningSessions
                             ViewCommand(discipline, "дисциплина");
                             break;
                         case "group":
-                            ViewCommand(group, "группа");
+                            ViewCommand(group, "учебная группа");
                             break;
                         case "teacher":
                             ViewCommand(teacher, "преподаватель");
                             break;
                         case "session":
-                            ViewSession();
+                            ViewCommand(session, "занятие");
                             break;
                         default:
                             Console.WriteLine("Неизвестный элемент для просмотра");
@@ -115,7 +114,7 @@ namespace LearningSessions
             }
         }
 
-        static void ViewCommand(List<string> type, string name)
+        static void ViewCommand<T>(List<T> type, string name)
         {
             if (type.Count == 0)
             {
@@ -131,34 +130,87 @@ namespace LearningSessions
             }
         }
 
-        static void AddSession(string value, List<Session> type, string name)
+        static void AddSession(string value)
         {
             GetArg(discipline, value, "дисциплина");
-            Console.Write("Введите группу, у которой будет занятие: ");
-            string groupInput = Console.ReadLine();
+            string groupInput = NotNull("Введите номер учебной группы: ");
             if (groupInput == null) return;
             GetArg(group, groupInput, "группа");
-            Console.Write("Введите данные о преподавателе, который будет вести занятие: ");
-            string teacherInput = Console.ReadLine();
+            string teacherInput = NotNull("Введите данные о преподавателя, который проведёт занятие: ");
             if (teacherInput == null) return;
             GetArg(teacher, teacherInput, "преподаватель");
-            Console.Write("Введите кабинет, где будет занятие: ");
-            string placeInput = Console.ReadLine();
+            string placeInput = NotNull("Введите номер кабинета, где будет занятие: ");
             if (placeInput == null) return;
-            Console.Write("Введите день, когда будет занятие: ");
-            string dayInput = Console.ReadLine();
-            if (dayInput == null) return;
-            Console.Write("Введите номер пары п/п, которой будет занятие: ");
-            string pairInput = Console.ReadLine();
-            if (pairInput == null) return;
-            int dayIndex = Parse(dayInput);
-            int pairIndex = Parse(pairInput);
+            int dayIndex = AddNumber("Введите номер дня недели, когда будет занятие: ", 1, 7);
+            if (dayIndex == -1) return;
+            int pairIndex = AddNumber("Введите номер п/п для проведения пары: ", 1, 6);
+            if (pairIndex == -1) return;
 
-            Session sessiondata = new Session { Day = dayIndex, Group = groupInput.Trim(), Teacher = teacherInput.Trim(), Discipline = value.Trim(), Pair = pairIndex, Place = placeInput };
+            //проверка на пересечение занятий
+            for (int i = 0; i < session.Count; i++)
+            {
+                bool sameTime = dayIndex == session[i].Day && pairIndex == session[i].Pair;
+                if (sameTime && groupInput == session[i].Group)
+                {
+                    Console.WriteLine($"У группы {groupInput} уже есть пара({session[i].Discipline}) в это время.");
+                    return;
+                }
+                if (sameTime && teacherInput == session[i].Teacher)
+                {
+                    Console.WriteLine($"Преподаватель {teacherInput} будет проводить другую пару ({session[i].Discipline}) в это время.");
+                    return;
+                }
+                if (sameTime && placeInput == session[i].Place)
+                {
+                    Console.WriteLine($"В кабинете {placeInput} уже назначена пара({session[i].Discipline}).");
+                    return;
+                }
+            } 
+
+            Session sessiondata = new Session { Day = dayIndex, Group = groupInput, Teacher = teacherInput, Discipline = value, Pair = pairIndex, Place = placeInput };
             session.Add(sessiondata);
-            Console.WriteLine(sessiondata);
+            Console.WriteLine($"Добавлено занятие: {sessiondata}");
         }
 
+        //для добавления номера пары и дня в занятие
+        static int AddNumber(string question, int min, int max)
+        {
+            while(true)
+            {
+                string inputLine = NotNull(question);
+                if (inputLine == null) break;
+                int inputIndex = Parse(inputLine);
+
+                if (inputIndex < min || inputIndex > max)
+                {
+                    Console.WriteLine("Некорректный ввод.");
+                    continue;
+                }
+                return inputIndex;
+            }
+            return -1;
+        }
+
+        static string NotNull(string question)
+        {
+            while(true)
+            {
+                Console.WriteLine($"{question}");
+                string inputLine = Console.ReadLine();
+                if (inputLine == null)
+                {
+                    Console.WriteLine("Ввод отменён");
+                    return null;
+                }
+                if (string.IsNullOrEmpty(inputLine))
+                {
+                    continue;
+                }
+                return inputLine.Trim();
+            }
+        }
+
+        //проверка на существование эл-та (дисциплины, преподавателя, т.д.) при создании занятия
         static void GetArg(List<string> type, string inputLine, string name)
         {
             inputLine = inputLine.Trim();
@@ -170,28 +222,11 @@ namespace LearningSessions
             return;
         }
 
-        static void ViewSession()
-        {
-            if (session.Count == 0)
-            {
-                Console.WriteLine("Список пуст.");
-            }
-            else
-            {
-                Console.WriteLine($"Список занятий");
-                for (int i = 0; i < session.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1} - {session[i]}");
-                }
-            }
-        }
-
         static int Parse(string inputLine)
         {
             if (!int.TryParse(inputLine, out int result))
             {
-                Console.WriteLine("Некорректный ввод");
-                return 0;
+                return -1;
             }
             else return result;
         }

@@ -14,9 +14,7 @@ namespace LearningSessions
         static string[] DayNames = { "Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс" };
         public override string ToString()
         {
-            if (Day < 1 || Day > 7) return "Неккоректо введён день недели для проведения занятия.";
-            else if (Pair < 1 || Pair > 6) return "Некорректно введён номер пары.";
-            else return $"{DayNames[Day-1]}, {Pair} пара, группа: {Group}, кабинет: {Place} - {Teacher}, {Discipline}";
+            return $"{DayNames[Day-1]}, {Pair} пара, группа: {Group}, кабинет: {Place} - {Teacher}, {Discipline}";
         }
     }
 }
