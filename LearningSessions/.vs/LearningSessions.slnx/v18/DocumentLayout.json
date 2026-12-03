@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,17 +18,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Session.cs",
               "DocumentMoniker": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Session.cs",
               "RelativeDocumentMoniker": "LearningSessions\\Session.cs",
               "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Session.cs",
               "RelativeToolTip": "LearningSessions\\Session.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T15:08:27.191Z",
               "EditorCaption": "",
@@ -36,13 +36,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Program.cs",
               "RelativeDocumentMoniker": "LearningSessions\\Program.cs",
               "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Program.cs",
               "RelativeToolTip": "LearningSessions\\Program.cs",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAcwN8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T14:38:33.492Z",
               "EditorCaption": "",
