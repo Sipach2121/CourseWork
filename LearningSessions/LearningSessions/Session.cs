@@ -14,7 +14,12 @@ namespace LearningSessions
         static string[] DayNames = { "Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс" };
         public override string ToString()
         {
-            return $"{DayNames[Day-1]}, {Pair} пара, группа: {Group}, кабинет: {Place} - {Teacher}, {Discipline}";
+            return $"{DayNames[Day-1]} | {Pair} пара | группа: {Group} | кабинет: {Place} | {Teacher} - {Discipline}";
+        }
+
+        public string ToFileString()
+        {
+            return $"{Day}|{Pair}|{Group}|{Place}|{Teacher}|{Discipline}";
         }
     }
 }

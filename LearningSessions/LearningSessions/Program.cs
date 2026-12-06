@@ -145,6 +145,8 @@ namespace LearningSessions
                             break;
                     }
                 }
+                else if (command == "save") SaveCommand();
+                else if (command == "load") LoadCommand();
                 else Console.WriteLine("Неизвестная команда. Введите \"help\" для просмотра списка команд");
             }
         }
@@ -159,8 +161,10 @@ namespace LearningSessions
             Console.WriteLine("update \"тип элемента\" - редактирование;");
             Console.WriteLine("view \"тип элемента\" - просмотр;");
             Console.WriteLine("schedule \"группа/преподаватель\" - просмотр расписания у группы/преподавателя;");
+            Console.WriteLine("save - сохранить расписание;");
+            Console.WriteLine("load - загрузить расписание;");
 
-            Console.WriteLine("\nСписок типов элементов:");
+            Console.WriteLine("\nСписок типов элемента:");
             Console.WriteLine("group - группа;");
             Console.WriteLine("discipline - дисциплина;");
             Console.WriteLine("teacher - преподаватель;");
@@ -216,7 +220,7 @@ namespace LearningSessions
         {
             if (type.Count == 0)
             {
-                Console.WriteLine("Редактировать нечего. Список пуст.");
+                Console.WriteLine("Удалять нечего. Список пуст.");
                 return;
             }
             for (int i = 0; i < type.Count; i++)
@@ -288,6 +292,7 @@ namespace LearningSessions
             while (true)
             {
                 string updateProp = NotNull("Введите тип данных для редактирования(discipline/group/teacher/pair/day/place): ");
+                if (updateProp == null) return;
                 switch (updateProp)
                 {
                     case "discipline":
@@ -398,6 +403,91 @@ namespace LearningSessions
                 Console.WriteLine("Введите тип данных по которому отобразить расписание(группу или преподавателя)");
                 return;
             }
+        }
+
+        static void SaveCommand()
+        {
+            string path = NotNull("Введите путь до директории для сохранения расписания:");
+            if (path == null) return;
+            if (!Path.Exists(path)) return;
+            string pathSession = path + "\\session.txt";
+            string pathTeacher = path + "\\teacher.txt";
+            string pathDiscipline = path + "\\discipline.txt";
+            string pathGroup = path + "\\group.txt";
+            string[] sessionData = new string[session.Count];
+            for (int i = 0; i < session.Count; i++)
+            {
+                sessionData[i] = session[i].ToFileString();
+            }
+            File.WriteAllLines(pathSession, sessionData);
+            File.WriteAllLines(pathTeacher, teacher);
+            File.WriteAllLines(pathGroup, group);
+            File.WriteAllLines(pathDiscipline, discipline);
+
+            Console.WriteLine($"Расписание сохранено в директорию: {path}");
+        }
+
+        static void LoadCommand()
+        {
+            string path = NotNull("Введите путь до директории с расписанием, чтобы его загрузить:");
+            if (path == null) return;
+            if (!Path.Exists(path))
+            {
+                Console.WriteLine("Некорректный ввод");
+                return;
+            }
+            string pathSession = path + "\\session.txt";
+            string pathTeacher = path + "\\teacher.txt";
+            string pathDiscipline = path + "\\discipline.txt";
+            string pathGroup = path + "\\group.txt";
+            if (teacher.Count > 0 || discipline.Count > 0 || group.Count > 0 || session.Count > 0)
+            {
+                string answer = NotNull("Один или более списков не пустые, вы уверены, что хотите стереть их и загрузить новые? (Y/N)");
+                if (answer == "n" || answer == "N") return;
+                else if (answer == "y" || answer == "Y")
+                {
+                    teacher.Clear();
+                    discipline.Clear();
+                    group.Clear();
+                    session.Clear();
+                }
+                else
+                {
+                    Console.WriteLine("Некорректный ввод");
+                    return;
+                }
+            }
+            if (File.Exists(pathTeacher))
+            {
+                teacher = File.ReadAllLines(pathTeacher).ToList();
+            }
+            if (File.Exists(pathDiscipline))
+            {
+                discipline = File.ReadAllLines(pathDiscipline).ToList();
+            }
+            if (File.Exists(pathGroup))
+            {
+                group = File.ReadAllLines(pathGroup).ToList();
+            }
+            if (File.Exists(pathSession))
+            {
+                string[] sessionData = File.ReadAllLines(pathSession);
+                for (int i = 0; i < sessionData.Length; i++)
+                {
+                    string parts = sessionData[i];
+                    string[] sessionDataParts = parts.Split('|', 6, StringSplitOptions.RemoveEmptyEntries);
+                    if (sessionDataParts.Length < 6) Console.WriteLine($"Занятие({sessionData[i]}) не загружено. Неверный формат.");
+                    else
+                    {
+                        int dayIndex = Parse(sessionDataParts[0]);
+                        int pairIndex = Parse(sessionDataParts[1]);
+                        if (pairIndex == -1 || dayIndex == -1) Console.WriteLine($"Занятие({sessionData[i]}) не загружено. Неверный формат дня или пары.");
+                        else session.Add(new Session { Day = Parse(sessionDataParts[0]), Pair = Parse(sessionDataParts[1]), Group = sessionDataParts[2], Place = sessionDataParts[3], Teacher = sessionDataParts[4], Discipline = sessionDataParts[5] });
+                    }
+                }
+                session.Sort(TimeSort);
+            }
+            Console.WriteLine("Расписание загружено.");
         }
 
         //проверка на пересечение занятий
