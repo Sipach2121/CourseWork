@@ -5,10 +5,10 @@ namespace LearningSessions
 {
     class Program
     {
-        static List<string> discipline = new();
-        static List<string> teacher = new();
-        static List<string> group = new();
-        static List<Session> session = new();
+        static Catalog disciplines = new() { Name = "Дисциплина" };
+        static Catalog groups = new() { Name = "Группа" };
+        static Catalog teachers = new() { Name = "Преподаватель" };
+        static Schedule schedule = new();
 
 
 
@@ -36,16 +36,16 @@ namespace LearningSessions
                     switch (type)
                     {
                         case "discipline":
-                            DeleteCommand(discipline, "Дисциплина");
+                            DeleteCommand(disciplines);
                             break;
                         case "group":
-                            DeleteCommand(group, "Группа");
+                            DeleteCommand(groups);
                             break;
                         case "teacher":
-                            DeleteCommand(teacher, "Преподаватель");
+                            DeleteCommand(teachers);
                             break;
                         case "session":
-                            DeleteCommand(session, "Занятие");
+                            
                             break;
                         default:
                             Console.WriteLine("Неизвестный элемент для добавления");
@@ -64,13 +64,13 @@ namespace LearningSessions
                     switch (type)
                     {
                         case "discipline":
-                            AddCommand(value, discipline, "дисциплина");
+                            AddCommand(value, disciplines);
                             break;
                         case "group":
-                            AddCommand(value, group, "группа");
+                            AddCommand(value, groups);
                             break;
                         case "teacher":
-                            AddCommand(value, teacher, "преподаватель");
+                            AddCommand(value, teachers);
                             break;
                         case "session":
                             AddSession(value);
@@ -91,13 +91,13 @@ namespace LearningSessions
                     switch (type)
                     {
                         case "discipline":
-                            UpdateCommand(discipline, "дисциплина");
+                            UpdateCommand(disciplines);
                             break;
                         case "group":
-                            UpdateCommand(group, "группа");
+                            UpdateCommand(groups);
                             break;
                         case "teacher":
-                            UpdateCommand(teacher, "преподаватель");
+                            UpdateCommand(teachers);
                             break;
                         case "session":
                             UpdateSession();
@@ -116,7 +116,7 @@ namespace LearningSessions
                     }
                     string type = parts[1];
                     string value = parts[2];
-                    Schedule(type, value);
+                    ScheduleCommand(type, value);
                 }
                 else if (command == "view")
                 {
@@ -129,16 +129,16 @@ namespace LearningSessions
                     switch (type)
                     {
                         case "discipline":
-                            ViewCommand(discipline, "дисциплина");
+                            ViewCommand(disciplines);
                             break;
                         case "group":
-                            ViewCommand(group, "учебная группа");
+                            ViewCommand(groups);
                             break;
                         case "teacher":
-                            ViewCommand(teacher, "преподаватель");
+                            ViewCommand(teachers);
                             break;
                         case "session":
-                            ViewCommand(session, "занятие");
+                            
                             break;
                         default:
                             Console.WriteLine("Неизвестный элемент для просмотра");
@@ -171,203 +171,148 @@ namespace LearningSessions
             Console.WriteLine("session - занятие(пара);");
         }
 
-        static void AddCommand(string value, List<string> type, string name)
+        static void AddCommand(string value, Catalog catalog)
         {
-            value = value.Trim();
-            if (type.Contains(value))
-            {
-                Console.WriteLine($"Уже существует. Введите другое значение({name}).");
-            }
-            else
-            {
-                type.Add(value);
-                Console.WriteLine($"Добавлено: {name} {value}.");
-            }
+            if (catalog.TryAdd(value)) Console.WriteLine("Добавлено.");
+            else Console.WriteLine($"{value} уже есть в списке.");
         }
 
-        static void DeleteCommand<T>(List<T> type, string name)
+        static void DeleteCommand(Catalog catalog)
         {
-            if (type.Count == 0)
-            {
-                Console.WriteLine("Редактировать нечего. Список пуст.");
-                return;
-            }
-            for (int i = 0; i < type.Count; i++)
-            {
-                Console.WriteLine($"{i+1} - {type[i]}");
-            }
-            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ", 1, type.Count);
-            if (idx == -1) return;
-            Console.WriteLine($"Элемент({name}) удалён из списка");
-            if (type is List<string>)
-            {
-                string deletedprop = type[idx - 1].ToString();
-                type.Remove(type[idx - 1]);
-                for (int i = 0; i < session.Count; i++)
-                {
-                    if (deletedprop == session[i].Discipline || deletedprop == session[i].Group || deletedprop == session[i].Teacher)
-                    {
-                        Console.WriteLine($"Удалённый элемент({name}) был в данных о занятии:\n{session[i]}\n\nОбновите данные!");
-                        UpdateSession();
-                        continue;
-                    }
-                }
-            }
-            else type.Remove(type[idx - 1]);
-        }
-
-        static void UpdateCommand(List<string> type, string name)
-        {
-            if (type.Count == 0)
+            if (catalog.IsEmpty)
             {
                 Console.WriteLine("Удалять нечего. Список пуст.");
                 return;
             }
-            for (int i = 0; i < type.Count; i++)
+            for (int i = 0; i < catalog.Elements.Count; i++)
             {
-                Console.WriteLine($"{i+1} - {type[i]}");
+                Console.WriteLine($"{i+1} - {catalog.Elements[i]}");
             }
-            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ", 1, type.Count);
+            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ");
             if (idx == -1) return;
-            string inputLine = NotNull($"Введите новое значение({name}): ");
-            if (inputLine == null) return;
-            type[idx - 1] = inputLine;
-            Console.WriteLine("Успешное редактирование.");
+            if (catalog.TryDelete(idx)) Console.WriteLine("Удалено.");
+            else Console.WriteLine("Вы неверно ввели номер эл-та списка.");
         }
 
-        static void ViewCommand<T>(List<T> type, string name)
+        static void UpdateCommand(Catalog catalog)
         {
-            if (type.Count == 0)
-            {
-                Console.WriteLine("Список пуст.");
-            }
-            else
-            {
-                Console.WriteLine($"Список типа: {name}");
-                for (int i = 0; i < type.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1} - {type[i]}");
-                }
-            }
-        }
-
-        static void AddSession(string value)
-        {
-            GetArg(discipline, value, "дисциплина");
-            string groupInput = NotNull("Введите номер учебной группы: ");
-            if (groupInput == null) return;
-            GetArg(group, groupInput, "группа");
-            string teacherInput = NotNull("Введите данные о преподавателя, который проведёт занятие: ");
-            if (teacherInput == null) return;
-            GetArg(teacher, teacherInput, "преподаватель");
-            string placeInput = NotNull("Введите номер кабинета, где будет занятие: ");
-            if (placeInput == null) return;
-            int dayIndex = AddNumber("Введите номер дня недели, когда будет занятие: ", 1, 7);
-            if (dayIndex == -1) return;
-            int pairIndex = AddNumber("Введите номер п/п для проведения пары: ", 1, 6);
-            if (pairIndex == -1) return;
-
-            if (Intersection(dayIndex, pairIndex, groupInput, teacherInput, placeInput, -1)) return;
-
-            Session sessiondata = new Session { Day = dayIndex, Group = groupInput, Teacher = teacherInput, Discipline = value, Pair = pairIndex, Place = placeInput };
-            session.Add(sessiondata);
-            session.Sort(TimeSort);
-            Console.WriteLine($"Добавлено занятие: {sessiondata}");
-        }
-
-        static void UpdateSession()
-        {
-            if (session.Count == 0)
+            if (catalog.IsEmpty)
             {
                 Console.WriteLine("Редактировать нечего. Список пуст.");
                 return;
             }
-            for (int i = 0; i < session.Count; i++)
+            for (int i = 0; i < catalog.Elements.Count; i++)
             {
-                Console.WriteLine($"{i + 1} - {session[i]}");
+                Console.WriteLine($"{i+1} - {catalog.Elements[i]}");
             }
-            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ", 1, session.Count);
+            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ");
             if (idx == -1) return;
-            idx--;
-            while (true)
+            string value = NotNull($"Введите новое значение({catalog.Name}): ");
+            if (value == null) return;
+            if(catalog.TryAdd(value)) Console.WriteLine("Успешное редактирование.");
+            else Console.WriteLine("Вы неверно ввели номер эл-та списка.");
+        }
+
+        static void ViewCommand(Catalog catalog)
+        {
+            if (catalog.IsEmpty) Console.WriteLine("Список пуст.");
+            else
             {
-                string updateProp = NotNull("Введите тип данных для редактирования(discipline/group/teacher/pair/day/place): ");
-                if (updateProp == null) return;
-                switch (updateProp)
+                Console.WriteLine($"Список типа: {catalog.Name}");
+                for (int i = 0; i < catalog.Elements.Count; i++)
                 {
-                    case "discipline":
-                        string inputLine = NotNull("Введите дисциплину: ");
-                        if (inputLine == null) return;
-                        GetArg(discipline, inputLine, "дисциплина");
-                        session[idx].Discipline = inputLine;
-                        Console.WriteLine("Успешное редактирование.");
-                        return;
-                    case "group":
-                        inputLine = NotNull("Введите номер группы: ");
-                        if (inputLine == null) return;
-                        GetArg(group, inputLine, "группа");
-                        if (Intersection(session[idx].Day, session[idx].Pair, inputLine, session[idx].Teacher, session[idx].Place, idx)) return;
-                        session[idx].Group = inputLine;
-                        Console.WriteLine("Успешное редактирование.");
-                        return;
-                    case "teacher":
-                        inputLine = NotNull("Введите данные о преподавателе: ");
-                        if (inputLine == null) return;
-                        GetArg(teacher, inputLine, "преподаватель");
-                        if(Intersection(session[idx].Day, session[idx].Pair, session[idx].Group, inputLine, session[idx].Place, idx)) return;
-                        session[idx].Teacher = inputLine;
-                        Console.WriteLine("Успешное редактирование.");
-                        return;
-                    case "pair":
-                        int inputIndex = AddNumber("Введите номер п/п для проведения пары: ", 1, 6);
-                        if (inputIndex == -1) return;
-                        if (Intersection(session[idx].Day, inputIndex, session[idx].Group, session[idx].Teacher, session[idx].Place, idx)) return;
-                        session[idx].Pair = inputIndex;
-                        session.Sort(TimeSort);
-                        Console.WriteLine("Успешное редактирование.");
-                        return;
-                    case "day":
-                        inputIndex = AddNumber("Введите номер дня недели, когда будет занятие: ", 1, 7);
-                        if (inputIndex == -1) return;
-                        if (Intersection(inputIndex, session[idx].Pair, session[idx].Group, session[idx].Teacher, session[idx].Place, idx)) return;
-                        session[idx].Day = inputIndex;
-                        session.Sort(TimeSort);
-                        Console.WriteLine("Успешное редактирование.");
-                        return;
-                    case "place":
-                        inputLine = NotNull("Введите номер кабинета: ");
-                        if (inputLine == null) return;
-                        if (Intersection(session[idx].Day, session[idx].Pair, session[idx].Group, session[idx].Teacher, inputLine, idx)) return;
-                        session[idx].Place = inputLine;
-                        Console.WriteLine("Успешное редактирование.");
-                        return;
-                    default:
-                        Console.WriteLine("Неверный ввод типа данных. Попробуйте снова.");
-                        continue;
+                    Console.WriteLine($"{i + 1} - {catalog.Elements[i]}");
                 }
             }
         }
 
-        static void Schedule(string type, string value)
+        static void AddSession(string disciplineInput)
+        {
+            if (disciplines.NeedAdd(disciplineInput)) Console.WriteLine("Этого значения нет в списке, поэтому оно было добавлено.");
+            string groupInput = NotNull("Введите номер учебной группы: ");
+            if (groupInput == null) return;
+            if (groups.NeedAdd(groupInput)) Console.WriteLine("Этого значения нет в списке, поэтому оно было добавлено.");
+            string teacherInput = NotNull("Введите данные о преподавателя, который проведёт занятие: ");
+            if (teacherInput == null) return;
+            if (teachers.NeedAdd(teacherInput)) Console.WriteLine("Этого значения нет в списке, поэтому оно было добавлено.");
+            string placeInput = NotNull("Введите номер кабинета, где будет занятие: ");
+            if (placeInput == null) return;
+            int dayIndex = AddNumber("Введите номер дня недели, когда будет занятие: ");
+            if (dayIndex == -1) return;
+            int pairIndex = AddNumber("Введите номер п/п для проведения пары: ");
+            if (pairIndex == -1) return;
+
+            if (schedule.Intersection(dayIndex, pairIndex, groupInput, teacherInput, placeInput, -1))
+            {
+                Console.WriteLine("Занятие уже проводится в это время (преподаватель/группа/кабинет занят");
+                return;
+            }
+
+            if(schedule.TryAdd(dayIndex, groupInput, teacherInput, disciplineInput, pairIndex, placeInput)) Console.WriteLine($"Добавлено занятие");
+            else Console.WriteLine($"Занятие уже есть.");
+        }
+
+        static void DeleteSession()
+        {
+            if (schedule.IsEmpty)
+            {
+                Console.WriteLine("Удалять нечего. Список пуст.");
+                return;
+            }
+            for (int i = 0; i < schedule.Elements.Count; i++)
+            {
+                Console.WriteLine($"{i + 1} - {schedule.Elements[i]}");
+            }
+            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ");
+            if (idx == -1) return;
+            if (schedule.TryDelete(idx)) Console.WriteLine("Удалено.");
+            else Console.WriteLine("Вы неверно ввели номер эл-та списка.");
+        }
+
+        static void UpdateSession()
+        {
+            if (schedule.IsEmpty)
+            {
+                Console.WriteLine("Редактировать нечего. Список пуст.");
+                return;
+            }
+            for (int i = 0; i < schedule.Elements.Count; i++)
+            {
+                Console.WriteLine($"{i + 1} - {schedule.Elements[i]}");
+            }
+            int idx = AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ");
+            if (idx == -1) return;
+            while (true)
+            {
+                string updateProp = NotNull("Введите тип данных для редактирования(discipline/group/teacher/pair/day/place): ");
+                if (updateProp == null) return;
+                string value = NotNull("Введите новое значение: ");
+                if (value == null) return;
+                if (schedule.TryUpdate(value, idx, updateProp)) Console.WriteLine("Успешное редактирование.");
+                else Console.WriteLine("Не удалось отредактировать.");
+            }
+        }
+
+        static void ScheduleCommand(string type, string value)
         {
             int k = 0;
-            if (session.Count == 0)
+            if (schedule.IsEmpty)
             {
                 Console.WriteLine("Учебных занятий нет");
                 return;
             }
             if (type == "group")
             {
-                if (!group.Contains(value))
+                if (!groups.Elements.Contains(value))
                 {
                     Console.WriteLine("Такой учебной группы нет.");
                     return;
                 }
-                for (int i = 0; i < session.Count; i++)
+                for (int i = 0; i < schedule.Elements.Count; i++)
                 {
-                    if (session[i].Group == value)
+                    if (schedule.Elements[i].Group == value)
                     {
-                        Console.WriteLine(session[i]);
+                        Console.WriteLine(schedule.Elements[i]);
                         k++;
                     }
                 }
@@ -379,16 +324,16 @@ namespace LearningSessions
             }
             else if (type == "teacher")
             {
-                if (!teacher.Contains(value))
+                if (!teachers.Elements.Contains(value))
                 {
                     Console.WriteLine("Такого преподавателя нет.");
                     return;
                 }
-                for (int i = 0; i < session.Count; i++)
+                for (int i = 0; i < schedule.Elements.Count; i++)
                 {
-                    if (session[i].Teacher == value)
+                    if (schedule.Elements[i].Teacher == value)
                     {
-                        Console.WriteLine(session[i]);
+                        Console.WriteLine(schedule.Elements[i]);
                         k++;
                     }
                 }
@@ -410,25 +355,13 @@ namespace LearningSessions
             string path = NotNull("Введите путь до директории для сохранения расписания:");
             if (path == null) return;
             if (!Path.Exists(path)) return;
-            string pathSession = path + "\\session.txt";
-            string pathTeacher = path + "\\teacher.txt";
-            string pathDiscipline = path + "\\discipline.txt";
-            string pathGroup = path + "\\group.txt";
-            string[] sessionData = new string[session.Count];
-            for (int i = 0; i < session.Count; i++)
-            {
-                sessionData[i] = session[i].ToFileString();
-            }
-            File.WriteAllLines(pathSession, sessionData);
-            File.WriteAllLines(pathTeacher, teacher);
-            File.WriteAllLines(pathGroup, group);
-            File.WriteAllLines(pathDiscipline, discipline);
-
-            Console.WriteLine($"Расписание сохранено в директорию: {path}");
+            if (schedule.TrySave(path, teachers, groups, disciplines)) Console.WriteLine("Расписание сохранено.");
+            else Console.WriteLine("Не удалось сохранить расписание.");
         }
 
         static void LoadCommand()
         {
+            bool loadFlag = false;
             string path = NotNull("Введите путь до директории с расписанием, чтобы его загрузить:");
             if (path == null) return;
             if (!Path.Exists(path))
@@ -440,106 +373,22 @@ namespace LearningSessions
             string pathTeacher = path + "\\teacher.txt";
             string pathDiscipline = path + "\\discipline.txt";
             string pathGroup = path + "\\group.txt";
-            if (teacher.Count > 0 || discipline.Count > 0 || group.Count > 0 || session.Count > 0)
+            if (teachers.Elements.Count > 0 || disciplines.Elements.Count > 0 || groups.Elements.Count > 0 || schedule.Elements.Count > 0)
             {
                 string answer = NotNull("Один или более списков не пустые, вы уверены, что хотите стереть их и загрузить новые? (Y/N)");
-                if (answer == "n" || answer == "N") return;
-                else if (answer == "y" || answer == "Y")
-                {
-                    teacher.Clear();
-                    discipline.Clear();
-                    group.Clear();
-                    session.Clear();
-                }
-                else
-                {
-                    Console.WriteLine("Некорректный ввод");
-                    return;
-                }
+                if (!schedule.TryClearElements(answer, teachers, disciplines, groups)) return;
             }
-            if (File.Exists(pathTeacher))
-            {
-                teacher = File.ReadAllLines(pathTeacher).ToList();
-            }
-            if (File.Exists(pathDiscipline))
-            {
-                discipline = File.ReadAllLines(pathDiscipline).ToList();
-            }
-            if (File.Exists(pathGroup))
-            {
-                group = File.ReadAllLines(pathGroup).ToList();
-            }
-            if (File.Exists(pathSession))
-            {
-                string[] sessionData = File.ReadAllLines(pathSession);
-                for (int i = 0; i < sessionData.Length; i++)
-                {
-                    string parts = sessionData[i];
-                    string[] sessionDataParts = parts.Split('|', 6, StringSplitOptions.RemoveEmptyEntries);
-                    if (sessionDataParts.Length < 6) Console.WriteLine($"Занятие({sessionData[i]}) не загружено. Неверный формат.");
-                    else
-                    {
-                        int dayIndex = Parse(sessionDataParts[0]);
-                        int pairIndex = Parse(sessionDataParts[1]);
-                        if (pairIndex == -1 || dayIndex == -1) Console.WriteLine($"Занятие({sessionData[i]}) не загружено. Неверный формат дня или пары.");
-                        else session.Add(new Session { Day = Parse(sessionDataParts[0]), Pair = Parse(sessionDataParts[1]), Group = sessionDataParts[2], Place = sessionDataParts[3], Teacher = sessionDataParts[4], Discipline = sessionDataParts[5] });
-                    }
-                }
-                session.Sort(TimeSort);
-            }
-            Console.WriteLine("Расписание загружено.");
+            if (schedule.TryLoad(path, teachers, groups, disciplines)) Console.WriteLine("Расписание успешно загружено.");
+            else Console.WriteLine("Не удалось загрузить расписание.");
         }
 
-        //проверка на пересечение занятий
-        static bool Intersection(int dayIndex, int pairIndex, string groupInput, string teacherInput, string placeInput, int skipIndex)
+        static int AddNumber(string question)
         {
-            for (int i = 0; i < session.Count; i++)
-            {
-                if (i == skipIndex) continue;
-                bool sameTime = dayIndex == session[i].Day && pairIndex == session[i].Pair;
-                if (sameTime && groupInput == session[i].Group)
-                {
-                    Console.WriteLine($"У группы {groupInput} уже есть пара({session[i].Discipline}) в это время.");
-                    return true;
-                }
-                if (sameTime && teacherInput == session[i].Teacher)
-                {
-                    Console.WriteLine($"Преподаватель {teacherInput} будет проводить другую пару ({session[i].Discipline}) в это время.");
-                    return true;
-                }
-                if (sameTime && placeInput == session[i].Place)
-                {
-                    Console.WriteLine($"В кабинете {placeInput} уже назначена пара({session[i].Discipline}).");
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        static int TimeSort(Session a, Session b)
-        {
-            int daydiff = a.Day - b.Day;
-            if (daydiff == 0) return a.Pair - b.Pair;
-            else return daydiff;
-        }
-
-        //для добавления номера пары и дня в занятие
-        static int AddNumber(string question, int min, int max)
-        {
-            while(true)
-            {
-                string inputLine = NotNull(question);
-                if (inputLine == null) break;
-                int inputIndex = Parse(inputLine);
-
-                if (inputIndex < min || inputIndex > max)
-                {
-                    Console.WriteLine("Некорректный ввод.");
-                    continue;
-                }
-                return inputIndex;
-            }
-            return -1;
+            string inputLine = NotNull(question);
+            if (inputLine == null) return -1;
+            int inputIndex = schedule.Parse(inputLine);
+            inputIndex--;
+            return inputIndex;
         }
 
         static string NotNull(string question)
@@ -559,27 +408,6 @@ namespace LearningSessions
                 }
                 return inputLine.Trim();
             }
-        }
-
-        //проверка на существование эл-та (дисциплины, преподавателя, т.д.) при создании занятия
-        static void GetArg(List<string> type, string inputLine, string name)
-        {
-            inputLine = inputLine.Trim();
-            if (!type.Contains(inputLine))
-            {
-                Console.WriteLine($"Данного значения({name}) не существует в списке, поэтому создано новое: {inputLine}.");
-                type.Add(inputLine);
-            }
-            return;
-        }
-
-        static int Parse(string inputLine)
-        {
-            if (!int.TryParse(inputLine, out int result))
-            {
-                return -1;
-            }
-            else return result;
         }
     }
 }
