@@ -2,7 +2,7 @@
 
 namespace LearningSessions
 {
-    internal class Schedule
+    public class Schedule
     {
         private List<Session> _elements = new();
 
@@ -12,148 +12,87 @@ namespace LearningSessions
 
         public bool TryAdd(int dayIndex, string groupInput, string teacherInput, string disciplineInput, int pairIndex, string placeInput)
         {
-            Session sessiondata = new Session { Day = dayIndex, Group = groupInput, Teacher = teacherInput, Discipline = disciplineInput, Pair = pairIndex, Place = placeInput };
-            if (_elements.Contains(sessiondata)) return false;
-            _elements.Add(sessiondata);
-            _elements.Sort(TimeSort);
-            return true;
-        }
-
-        public bool TryDelete(int idx)
-        {
-            if (idx < 0 || idx > _elements.Count) return false;
-            _elements.RemoveAt(idx);
-            return true;
-        }
-
-        public bool TryUpdate(string value, int idx, string prop)
-        {
-            if (prop == "discipline")
-            {
-                _elements[idx].Discipline = value;
-                return true;
-            }
-            else if (prop == "teacher")
-            {
-                _elements[idx].Teacher = value;
-                return true;
-            }
-            else if (prop == "group")
-            {
-                if (Intersection(_elements[idx].Day, _elements[idx].Pair, value, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
-                _elements[idx].Group = value;
-                return true;
-            }
-            else if (prop == "pair")
-            {
-                int pairValue = Parse(value);
-                if (pairValue == -1) return false;
-                if (Intersection(_elements[idx].Day, pairValue, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
-                _elements[idx].Pair = pairValue;
-                _elements.Sort(TimeSort);
-                return true;
-            }
-            else if (prop == "day")
-            {
-                int dayValue = Parse(value);
-                if (dayValue == -1) return false;
-                if (Intersection(dayValue, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
-                _elements[idx].Day = dayValue;
-                _elements.Sort(TimeSort);
-                return true;
-            }
-            else if (prop == "place")
-            {
-                if (Intersection(_elements[idx].Day, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, value, idx)) return false;
-                _elements[idx].Place = value;
-                return true;
-            }
-            else return false;
-        }
-
-        public bool TrySave(string pathValue, Catalog teachersCat, Catalog groupsCat, Catalog disciplinesCat)
-        {
             try
             {
-                string pathSchedule = pathValue + "\\schedule.txt";
-                string pathTeacher = pathValue + "\\teacher.txt";
-                string pathDiscipline = pathValue + "\\discipline.txt";
-                string pathGroup = pathValue + "\\group.txt";
-                string[] scheduleData = new string[_elements.Count];
-                string[] teachersData = new string[teachersCat.Elements.Count];
-                string[] groupsData = new string[groupsCat.Elements.Count];
-                string[] disciplinesData = new string[disciplinesCat.Elements.Count];
-                for (int i = 0; i < _elements.Count; i++)
-                {
-                    scheduleData[i] = _elements[i].ToFileString();
-                }
-                File.WriteAllLines(pathSchedule, scheduleData);
-                File.WriteAllLines(pathTeacher, teachersData);
-                File.WriteAllLines(pathGroup, groupsData);
-                File.WriteAllLines(pathDiscipline, disciplinesData);
+                Session sessiondata = new Session { Day = dayIndex, Group = groupInput, Teacher = teacherInput, Discipline = disciplineInput, Pair = pairIndex, Place = placeInput };
+                if (Intersection(dayIndex, pairIndex, groupInput, teacherInput, placeInput, -1)) return false;
+                _elements.Add(sessiondata);
+                _elements.Sort(TimeSort);
                 return true;
             }
-            catch
+            catch 
             {
                 return false;
             }
         }
 
-        public bool TryLoad(string pathValue, Catalog teachersCat, Catalog groupsCat, Catalog disciplinesCat)
+        public bool TryDelete(int idx)
+        {
+            if (idx < 0 || idx >= _elements.Count) return false;
+            _elements.RemoveAt(idx);
+            return true;
+        }
+
+        public bool NeedUpdate(string deletedElement)
+        {
+            for (int i=0; i<_elements.Count; i++)
+            {
+                if (_elements[i].Group == deletedElement || _elements[i].Teacher == deletedElement || _elements[i].Discipline == deletedElement) return true;
+            }
+            return false;
+        }
+
+        public bool TryUpdate(string value, int idx, string prop, Catalog disciplinesCat, Catalog groupsCat, Catalog teachersCat)
         {
             try
             {
-                string pathSchedule = pathValue + "\\schedule.txt";
-                string pathTeacher = pathValue + "\\teacher.txt";
-                string pathDiscipline = pathValue + "\\discipline.txt";
-                string pathGroup = pathValue + "\\group.txt";
-                bool loadFlag = false;
-                if (File.Exists(pathTeacher))
+                if (idx < 0 || idx >= _elements.Count) return false;
+                if (prop == "discipline")
                 {
-                    string[] teachersData = new string[teachersCat.Elements.Count];
-                    teachersData = File.ReadAllLines(pathTeacher);
-                    loadFlag = true;
+                    disciplinesCat.TryAdd(value);
+                    _elements[idx].Discipline = value;
+                    return true;
                 }
-                if (File.Exists(pathDiscipline))
+                else if (prop == "teacher")
                 {
-                    string[] disciplinesData = new string[disciplinesCat.Elements.Count];
-                    disciplinesData = File.ReadAllLines(pathDiscipline);
-                    loadFlag = true;
+                    teachersCat.TryAdd(value);
+                    _elements[idx].Teacher = value;
+                    return true;
                 }
-                if (File.Exists(pathGroup))
+                else if (prop == "group")
                 {
-                    string[] groupsData = new string[groupsCat.Elements.Count];
-                    groupsData = File.ReadAllLines(pathGroup);
-                    loadFlag = true;
+                    if (Intersection(_elements[idx].Day, _elements[idx].Pair, value, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
+                    groupsCat.TryAdd(value);
+                    _elements[idx].Group = value;
+                    return true;
                 }
-                if (File.Exists(pathSchedule))
+                else if (prop == "place")
                 {
-                    int k = 0;
-                    string[] sessionData = File.ReadAllLines(pathSchedule);
-                    for (int i = 0; i < sessionData.Length; i++)
-                    {
-                        string parts = sessionData[i];
-                        string[] sessionDataParts = parts.Split('|', 6, StringSplitOptions.RemoveEmptyEntries);
-                        if (sessionDataParts.Length < 6) return false;
-                        else
-                        {
-                            int dayIndex = Parse(sessionDataParts[0]);
-                            int pairIndex = Parse(sessionDataParts[1]);
-                            if (pairIndex == -1 || dayIndex == -1) return false;
-                            else
-                            {
-                                _elements.Add(new Session { Day = Parse(sessionDataParts[0]), Pair = Parse(sessionDataParts[1]), Group = sessionDataParts[2], Place = sessionDataParts[3], Teacher = sessionDataParts[4], Discipline = sessionDataParts[5] });
-                                k++;
-                            }
-                        }
-                    }
-                    if (k > 0) loadFlag = true;
+                    if (Intersection(_elements[idx].Day, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, value, idx)) return false;
+                    _elements[idx].Place = value;
+                    return true;
+                }
+                else if (prop == "pair")
+                {
+                    if (!int.TryParse(value, out int pairValue)) pairValue = -1;
+                    if (pairValue == -1) return false;
+                    if (Intersection(_elements[idx].Day, pairValue, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
+                    _elements[idx].Pair = pairValue;
                     _elements.Sort(TimeSort);
+                    return true;
                 }
-                if (loadFlag) return true;
+                else if (prop == "day")
+                {
+                    if (!int.TryParse(value, out int dayValue)) dayValue = -1;
+                    if (dayValue == -1) return false;
+                    if (Intersection(dayValue, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
+                    _elements[idx].Day = dayValue;
+                    _elements.Sort(TimeSort);
+                    return true;
+                }
                 else return false;
             }
-            catch
+            catch 
             {
                 return false;
             }
@@ -181,21 +120,23 @@ namespace LearningSessions
             return false;
         }
 
-        public int TimeSort(Session a, Session b)
+        public void ReplaceValue(string oldValue, string newValue, string prop)
+        {
+            for (int i = 0; i < _elements.Count; i++)
+            {
+                if (prop == "group" && _elements[i].Group == oldValue) _elements[i].Group = newValue;
+                else if (prop == "teacher" && _elements[i].Teacher == oldValue) _elements[i].Teacher = newValue;
+                else if (prop == "discipline" && _elements[i].Discipline == oldValue) _elements[i].Discipline = newValue;
+            }
+        }
+
+        private int TimeSort(Session a, Session b)
         {
             int daydiff = a.Day - b.Day;
             if (daydiff == 0) return a.Pair - b.Pair;
             else return daydiff;
         }
 
-        public int Parse(string inputLine)
-        {
-            if (!int.TryParse(inputLine, out int result))
-            {
-                return -1;
-            }
-            else return result;
-        }
         public bool TryClearElements(string answerValue, Catalog teachersCat, Catalog disciplinesCat, Catalog groupsCat)
         {
             if (answerValue == "N" || answerValue == "n") return false;

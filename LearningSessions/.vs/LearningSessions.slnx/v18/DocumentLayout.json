@@ -7,12 +7,16 @@
       "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\schedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\schedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\filestorage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\filestorage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\catalog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\catalog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\schedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|solutionrelative:learningsessions\\schedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{45CDF43F-7E85-8A82-4E1D-36EDC0555178}|LearningSessions\\LearningSessions.csproj|d:\\github projects\\coursework\\coursework\\learningsessions\\learningsessions\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -26,17 +30,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Session.cs",
               "DocumentMoniker": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Session.cs",
               "RelativeDocumentMoniker": "LearningSessions\\Session.cs",
               "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Session.cs",
               "RelativeToolTip": "LearningSessions\\Session.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T11:32:44.875Z",
               "EditorCaption": "",
@@ -50,7 +54,7 @@
               "RelativeDocumentMoniker": "LearningSessions\\Catalog.cs",
               "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Catalog.cs",
               "RelativeToolTip": "LearningSessions\\Catalog.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAA4wCwAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T16:20:48Z",
               "EditorCaption": "",
@@ -58,15 +62,29 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Schedule.cs",
               "DocumentMoniker": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Schedule.cs",
               "RelativeDocumentMoniker": "LearningSessions\\Schedule.cs",
               "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Schedule.cs",
               "RelativeToolTip": "LearningSessions\\Schedule.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAewC0AAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T19:12:04.907Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FileStorage.cs",
+              "DocumentMoniker": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\FileStorage.cs",
+              "RelativeDocumentMoniker": "LearningSessions\\FileStorage.cs",
+              "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\FileStorage.cs",
+              "RelativeToolTip": "LearningSessions\\FileStorage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHMAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T14:35:43.328Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -78,7 +96,7 @@
               "RelativeDocumentMoniker": "LearningSessions\\Program.cs",
               "ToolTip": "D:\\github projects\\CourseWork\\CourseWork\\LearningSessions\\LearningSessions\\Program.cs",
               "RelativeToolTip": "LearningSessions\\Program.cs",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAAAHcAAAARAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T14:38:33.492Z",
               "EditorCaption": "",

@@ -21,22 +21,16 @@ namespace LearningSessions
 
         public bool TryDelete(int idx)
         {
-            if (idx < 0 || idx > _elements.Count) return false;
+            if (idx < 0 || idx >= _elements.Count) return false;
             _elements.RemoveAt(idx);
             return true;
         }
-        
+
         public bool TryUpdate(string value, int idx)
         {
-            if (idx < 0 || idx > _elements.Count) return false;
-            _elements[idx] = value;
-            return true;
-        }
-        
-        public bool NeedAdd(string value)
-        {
+            if (idx < 0 || idx >= _elements.Count) return false;
             if (_elements.Contains(value)) return false;
-            _elements.Add(value);
+            _elements[idx] = value;
             return true;
         }
 
