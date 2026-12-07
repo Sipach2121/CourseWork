@@ -24,11 +24,12 @@ namespace LearningSessions
 
     public class AppCommand
     {
-        public static int AddNumber(string question)
+        public static int AddNumber(string question, int min, int max)
         {
             string inputLine = NotNull(question);
             if (inputLine == null) return -1;
-            if (!int.TryParse(inputLine, out int inputIndex)) return -1;
+            if (!int.TryParse(inputLine, out int inputIndex)) return -2;
+            if (inputIndex < min || inputIndex > max) return -2;
             return inputIndex;
         }
 

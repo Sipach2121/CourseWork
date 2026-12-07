@@ -5,24 +5,26 @@ namespace LearningSessions
     public class Schedule
     {
         private List<Session> _elements = new();
-
         public bool IsEmpty => _elements.Count == 0;
         public IReadOnlyList<Session> Elements => _elements.AsReadOnly();
 
 
-        public bool TryAdd(int dayIndex, string groupInput, string teacherInput, string disciplineInput, int pairIndex, string placeInput)
+        public int TryAdd(int dayIndex, string groupInput, string teacherInput, string disciplineInput, int pairIndex, string placeInput)
         {
             try
             {
                 Session sessiondata = new Session { Day = dayIndex, Group = groupInput, Teacher = teacherInput, Discipline = disciplineInput, Pair = pairIndex, Place = placeInput };
-                if (Intersection(dayIndex, pairIndex, groupInput, teacherInput, placeInput, -1)) return false;
+                int cause = Intersection(dayIndex, pairIndex, groupInput, teacherInput, placeInput, -1);
+                if (cause == 1) return 1;
+                if (cause == 2) return 2;
+                if (cause == 3) return 3;
                 _elements.Add(sessiondata);
                 _elements.Sort(TimeSort);
-                return true;
+                return 0;
             }
             catch 
             {
-                return false;
+                return -1;
             }
         }
 
@@ -42,63 +44,75 @@ namespace LearningSessions
             return false;
         }
 
-        public bool TryUpdate(string value, int idx, string prop, Catalog disciplinesCat, Catalog groupsCat, Catalog teachersCat)
+        public int TryUpdate(string value, int idx, string prop, Catalog disciplinesCat, Catalog groupsCat, Catalog teachersCat)
         {
             try
             {
-                if (idx < 0 || idx >= _elements.Count) return false;
+                if (idx < 0 || idx >= _elements.Count) return 4;
                 if (prop == "discipline")
                 {
                     disciplinesCat.TryAdd(value);
                     _elements[idx].Discipline = value;
-                    return true;
+                    return 0;
                 }
                 else if (prop == "teacher")
                 {
                     teachersCat.TryAdd(value);
                     _elements[idx].Teacher = value;
-                    return true;
+                    return 0;
                 }
                 else if (prop == "group")
                 {
-                    if (Intersection(_elements[idx].Day, _elements[idx].Pair, value, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
+                    int cause = Intersection(_elements[idx].Day, _elements[idx].Pair, value, _elements[idx].Teacher, _elements[idx].Place, idx);
+                    if (cause == 1) return 1;
+                    if (cause == 2) return 2;
+                    if (cause == 3) return 3;
                     groupsCat.TryAdd(value);
                     _elements[idx].Group = value;
-                    return true;
+                    return 0;
                 }
                 else if (prop == "place")
                 {
-                    if (Intersection(_elements[idx].Day, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, value, idx)) return false;
+                    int cause = Intersection(_elements[idx].Day, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, value, idx);
+                    if (cause == 1) return 1;
+                    if (cause == 2) return 2;
+                    if (cause == 3) return 3;
                     _elements[idx].Place = value;
-                    return true;
+                    return 0;
                 }
                 else if (prop == "pair")
                 {
                     if (!int.TryParse(value, out int pairValue)) pairValue = -1;
-                    if (pairValue == -1) return false;
-                    if (Intersection(_elements[idx].Day, pairValue, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
+                    if (pairValue == -1) return -1;
+                    int cause = Intersection(_elements[idx].Day, pairValue, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx);
+                    if (cause == 1) return 1;
+                    if (cause == 2) return 2;
+                    if (cause == 3) return 3;
                     _elements[idx].Pair = pairValue;
                     _elements.Sort(TimeSort);
-                    return true;
+                    return 0;
                 }
                 else if (prop == "day")
                 {
                     if (!int.TryParse(value, out int dayValue)) dayValue = -1;
-                    if (dayValue == -1) return false;
-                    if (Intersection(dayValue, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx)) return false;
+                    if (dayValue == -1) return -1;
+                    int cause = Intersection(dayValue, _elements[idx].Pair, _elements[idx].Group, _elements[idx].Teacher, _elements[idx].Place, idx);
+                    if (cause == 1) return 1;
+                    if (cause == 2) return 2;
+                    if (cause == 3) return 3;
                     _elements[idx].Day = dayValue;
                     _elements.Sort(TimeSort);
-                    return true;
+                    return 0;
                 }
-                else return false;
+                else return -1;
             }
             catch 
             {
-                return false;
+                return -1;
             }
         }
-
-        public bool Intersection(int dayIndex, int pairIndex, string groupInput, string teacherInput, string placeInput, int skipIndex)
+        
+        public int Intersection(int dayIndex, int pairIndex, string groupInput, string teacherInput, string placeInput, int skipIndex)
         {
             for (int i = 0; i < _elements.Count; i++)
             {
@@ -106,18 +120,18 @@ namespace LearningSessions
                 bool sameTime = dayIndex == _elements[i].Day && pairIndex == _elements[i].Pair;
                 if (sameTime && groupInput == _elements[i].Group)
                 {
-                    return true;
+                    return 1;
                 }
                 if (sameTime && teacherInput == _elements[i].Teacher)
                 {
-                    return true;
+                    return 2;
                 }
                 if (sameTime && placeInput == _elements[i].Place)
                 {
-                    return true;
+                    return 3;
                 }
             }
-            return false;
+            return 0;
         }
 
         public void ReplaceValue(string oldValue, string newValue, string prop)

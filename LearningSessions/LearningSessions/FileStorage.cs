@@ -10,6 +10,7 @@ namespace LearningSessions
 
     public class FileStorage : IStorage
     {
+        public string fileHeader = "day|pair|group|place|teacher|discipline";
         public bool TrySave(string pathValue, Schedule scheduleCat, Catalog teachersCat, Catalog groupsCat, Catalog disciplinesCat)
         {
             {
@@ -33,7 +34,8 @@ namespace LearningSessions
                     disciplinesData[i] = disciplinesCat.Elements[i];
                 }
                 string[] scheduleData = new string[scheduleCat.Elements.Count];
-                for (int i = 0; i < scheduleCat.Elements.Count; i++)
+                scheduleData[0] = fileHeader;
+                for (int i = 1; i < scheduleCat.Elements.Count; i++)
                 {
                     scheduleData[i] = scheduleCat.Elements[i].ToFileString();
                 }
@@ -95,7 +97,9 @@ namespace LearningSessions
                 {
                     int k = 0;
                     string[] sessionData = File.ReadAllLines(pathSchedule);
-                    for (int i = 0; i < sessionData.Length; i++)
+                    int start = 0;
+                    if (sessionData[0] == "day|pair|group|place|teacher|discipline") start = 1;
+                    for (int i = start; i < sessionData.Length; i++)
                     {
                         string parts = sessionData[i];
                         string[] sessionDataParts = parts.Split('|', 6, StringSplitOptions.RemoveEmptyEntries);
@@ -109,7 +113,7 @@ namespace LearningSessions
                                 if (pairIndex == -1 || dayIndex == -1) continue;
                                 else
                                 {
-                                    if (!scheduleCat.TryAdd(dayIndex, sessionDataParts[2], sessionDataParts[4], sessionDataParts[5], pairIndex, sessionDataParts[3])) continue;
+                                    if (scheduleCat.TryAdd(dayIndex, sessionDataParts[2], sessionDataParts[4], sessionDataParts[5], pairIndex, sessionDataParts[3]) != 0) continue;
                                     k++;
                                 }
                             }

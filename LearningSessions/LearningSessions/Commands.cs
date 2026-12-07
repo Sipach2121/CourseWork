@@ -80,13 +80,31 @@ namespace LearningSessions
             if (teachersCat.TryAdd(teacherInput)) Console.WriteLine("Этого значения нет в списке, поэтому оно было добавлено.");
             string placeInput = AppCommand.NotNull("Введите номер кабинета, где будет занятие: ");
             if (placeInput == null) return;
-            int dayIndex = AppCommand.AddNumber("Введите номер дня недели, когда будет занятие: ");
+            int dayIndex = AppCommand.AddNumber("Введите номер дня недели, когда будет занятие: ", 1, 7);
             if (dayIndex == -1) return;
-            int pairIndex = AppCommand.AddNumber("Введите номер п/п для проведения пары: ");
+            if (dayIndex == -2)
+            {
+                Console.WriteLine("Некорректный ввод. Введите день недели(от 1 до 7)");
+                return;
+            }
+            int pairIndex = AppCommand.AddNumber("Введите номер п/п для проведения пары: ", 1, 6);
             if (pairIndex == -1) return;
-
-            if (schedule.TryAdd(dayIndex, groupInput, teacherInput, disciplineInput, pairIndex, placeInput)) Console.WriteLine($"Добавлено занятие");
-            else Console.WriteLine($"Не удалось создать занятие.");
+            if (dayIndex == -2)
+            {
+                Console.WriteLine("Некорректный ввод. Введите номер пары(от 1 до 6)");
+                return;
+            }
+            int cause = schedule.TryAdd(dayIndex, groupInput, teacherInput, disciplineInput, pairIndex, placeInput);
+            if (cause == 0) 
+                Console.WriteLine($"Добавлено занятие");
+            else if(cause == 1)
+                Console.WriteLine($"Не удалось создать. У группы уже есть занятие в это время");
+            else if (cause == 2)
+                Console.WriteLine($"Не удалось создать. Преподаватель проводит занятие в это время");
+            else if (cause == 3)
+                Console.WriteLine($"Не удалось создать. Кабинет занят в это время");
+            else 
+                Console.WriteLine($"Не удалось создать.");
         }
     }
 
@@ -134,10 +152,14 @@ namespace LearningSessions
             {
                 Console.WriteLine($"{i + 1} - {catalog.Elements[i]}");
             }
-            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ");
-            idx--;
-            if (idx < 0 || idx >= catalog.Elements.Count) return;
+            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ", 1, catalog.Elements.Count);
             if (idx == -1) return;
+            if (idx == -2)
+            {
+                Console.WriteLine("Некорректный ввод. Введите номер эл-та, который есть в списке");
+                return;
+            }
+            idx--;
             string deletedprop = catalog.Elements[idx];
             if (schedule.NeedUpdate(deletedprop)) Console.WriteLine("Невозможно удалить, так как используется в занятии.");
             else
@@ -157,10 +179,14 @@ namespace LearningSessions
             {
                 Console.WriteLine($"{i + 1} - {schedule.Elements[i]}");
             }
-            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ");
-            idx--;
-            if (idx < 0 || idx >= schedule.Elements.Count) return;
+            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для удаления: ", 1, schedule.Elements.Count);
             if (idx == -1) return;
+            if (idx == -2)
+            {
+                Console.WriteLine("Некорректный ввод. Введите номер эл-та, который есть в списке");
+                return;
+            }
+            idx--;
             if (schedule.TryDelete(idx)) Console.WriteLine("Удалено.");
             else Console.WriteLine("Вы неверно ввели номер эл-та списка.");
         }
@@ -210,10 +236,14 @@ namespace LearningSessions
             {
                 Console.WriteLine($"{i + 1} - {catalog.Elements[i]}");
             }
-            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ");
-            idx--;
-            if (idx < 0 || idx >= catalog.Elements.Count) return;
+            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ", 1, catalog.Elements.Count);
             if (idx == -1) return;
+            if (idx == -2)
+            {
+                Console.WriteLine("Некорректный ввод. Введите номер эл-та, который есть в списке");
+                return;
+            }
+            idx--;
             string value = AppCommand.NotNull($"Введите новое значение({catalog.Name}): ");
             if (value == null) return;
             string old = catalog.Elements[idx];
@@ -222,7 +252,7 @@ namespace LearningSessions
                 schedule.ReplaceValue(old, value, type);
                 Console.WriteLine("Успешное редактирование.");
             }
-            else Console.WriteLine("Вы неверно ввели номер эл-та списка.");
+            else Console.WriteLine("Такой элемент уже есть в списке.");
         }
         static void UpdateSession(Schedule schedule, Catalog disciplinesCat, Catalog groupsCat, Catalog teachersCat)
         {
@@ -235,16 +265,31 @@ namespace LearningSessions
             {
                 Console.WriteLine($"{i + 1} - {schedule.Elements[i]}");
             }
-            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ");
-            idx--;
-            if (idx < 0 || idx >= schedule.Elements.Count) return;
+            int idx = AppCommand.AddNumber("\nВыберите и напишите номер эл-та списка для редактирования: ", 1, schedule.Elements.Count);
             if (idx == -1) return;
+            if (idx == -2)
+            {
+                Console.WriteLine("Некорректный ввод. Введите номер эл-та, который есть в списке");
+                return;
+            }
+            idx--;
             string updateProp = AppCommand.NotNull("Введите тип данных для редактирования(discipline/group/teacher/pair/day/place): ");
             if (updateProp == null) return;
             string value = AppCommand.NotNull("Введите новое значение: ");
             if (value == null) return;
-            if (schedule.TryUpdate(value, idx, updateProp, disciplinesCat, groupsCat, teachersCat)) Console.WriteLine("Успешное редактирование.");
-            else Console.WriteLine("Не удалось отредактировать.");
+            int cause = schedule.TryUpdate(value, idx, updateProp, disciplinesCat, groupsCat, teachersCat);
+            if (cause == 0) 
+                Console.WriteLine("Успешное редактирование.");
+            else if (cause == 1)
+                Console.WriteLine("Не удалось отредактировать. У группы уже есть занятие в это время.");
+            else if (cause == 2)
+                Console.WriteLine("Не удалось отредактировать. Преподаватель проводит занятие в это время.");
+            else if (cause == 3)
+                Console.WriteLine("Не удалось отредактировать. Кабинет занят в это время.");
+            else if (cause == 4)
+                Console.WriteLine("В списке нет эл-та с таким номером.");
+            else 
+                Console.WriteLine("Не удалось отредактировать.");
         }
     }
 
@@ -383,7 +428,11 @@ namespace LearningSessions
         {
             string path = AppCommand.NotNull("Введите путь до директории для сохранения расписания:");
             if (path == null) return;
-            if (!Path.Exists(path)) return;
+            if (!Path.Exists(path))
+            {
+                Console.WriteLine("Такой директории для сохранения нет");
+                return;
+            }
             if (app.fileAction.TrySave(path, app.schedule, app.teachers, app.groups, app.disciplines)) Console.WriteLine("Расписание сохранено.");
             else Console.WriteLine("Не удалось сохранить расписание.");
         }
@@ -401,7 +450,7 @@ namespace LearningSessions
             if (path == null) return;
             if (!Path.Exists(path))
             {
-                Console.WriteLine("Некорректный ввод");
+                Console.WriteLine("Такой директории для загрузки нет");
                 return;
             }
             string pathSession = path + "\\session.txt";

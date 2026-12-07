@@ -19,7 +19,7 @@ namespace LearningSessions
             get => _day;
             set
             {
-                if (value < 1 || value > 7) throw new ArgumentException("Неверно указан день недели (от 1 до 7).");
+                if (value < 1 || value > 7) throw new ArgumentException("Неверно указан день недели(должно быть от 1 до 7).");
                 _day = value;
             }
         }
@@ -29,7 +29,7 @@ namespace LearningSessions
             get => _pair;
             set
             {
-                if (value < 1 || value > 6) throw new ArgumentException("Неверно указан номер пары (от 1 до 6).");
+                if (value < 1 || value > 6) throw new ArgumentException("Неверно указан номер пары(должно быть от 1 до 6).");
                 _pair = value;
             }
         }
