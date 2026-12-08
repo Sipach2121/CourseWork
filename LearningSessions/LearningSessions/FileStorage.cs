@@ -37,7 +37,7 @@ namespace LearningSessions
                 scheduleData[0] = fileHeader;
                 for (int i = 1; i < scheduleCat.Elements.Count; i++)
                 {
-                    scheduleData[i] = scheduleCat.Elements[i].ToFileString();
+                    scheduleData[i+1] = scheduleCat.Elements[i].ToFileString();
                 }
                 try
                 {

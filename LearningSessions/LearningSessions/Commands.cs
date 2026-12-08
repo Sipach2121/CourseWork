@@ -89,7 +89,7 @@ namespace LearningSessions
             }
             int pairIndex = AppCommand.AddNumber("Введите номер п/п для проведения пары: ", 1, 6);
             if (pairIndex == -1) return;
-            if (dayIndex == -2)
+            if (pairIndex == -2)
             {
                 Console.WriteLine("Некорректный ввод. Введите номер пары(от 1 до 6)");
                 return;
